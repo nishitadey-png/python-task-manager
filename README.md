@@ -1,21 +1,43 @@
 # Python Task Manager
 
-A simple command-line based task manager built using Python.
+A command-line based task management application built using Python.  
+This project focuses on clean code, strong Python fundamentals, and real-world problem solving.
+
+---
 
 ## Features
-- Add tasks
-- View all tasks
+- Add new tasks with title, priority, and optional due date
+- View all tasks with status, priority, and due date
 - Mark tasks as completed
 - Delete tasks
 - Persistent storage using file handling
+- Overdue task detection for pending tasks
+
+---
+
+## Task Attributes
+Each task contains:
+- Title
+- Status (Pending / Completed)
+- Priority (High / Medium / Low)
+- Due Date (YYYY-MM-DD or N/A)
+
+---
 
 ## Technologies Used
 - Python 3
 - File Handling
+- datetime module
+- Git & GitHub
+
+---
 
 ## How to Run
 1. Clone the repository
-2. Run `python task_manager.py`
+2. Navigate to the project directory
+3. Run the application:
+   ```bash
+   python task_manager.py
 
 ## Why This Project
 This project was built to demonstrate strong Python fundamentals, clean code structure, and real-world problem solving.
