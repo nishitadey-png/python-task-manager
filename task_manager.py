@@ -4,26 +4,49 @@ FILE_NAME = "tasks.txt"
 
 
 def load_tasks():
-    """Load tasks from file into a list"""
     tasks = []
     if os.path.exists(FILE_NAME):
         with open(FILE_NAME, "r") as file:
             for line in file:
-                title, status = line.strip().split("|")
-                tasks.append({"title": title, "status": status})
+                parts = line.strip().split("|")
+
+                # Backward compatibility (old tasks without priority)
+                if len(parts) == 2:
+                    title, status = parts
+                    priority = "Medium"
+                else:
+                    title, status, priority = parts
+
+                tasks.append({
+                    "title": title,
+                    "status": status,
+                    "priority": priority
+                })
     return tasks
 
 
+
 def save_tasks(tasks):
-    """Save tasks list into file"""
     with open(FILE_NAME, "w") as file:
         for task in tasks:
-            file.write(f"{task['title']}|{task['status']}\n")
-
+            file.write(
+                f"{task['title']}|{task['status']}|{task['priority']}\n"
+            )
 
 def add_task(tasks):
     title = input("Enter task title: ")
-    tasks.append({"title": title, "status": "Pending"})
+
+    priority = input("Enter priority (High / Medium / Low): ").capitalize()
+    if priority not in ["High", "Medium", "Low"]:
+        print("Invalid priority. Setting to Medium.")
+        priority = "Medium"
+
+    tasks.append({
+        "title": title,
+        "status": "Pending",
+        "priority": priority
+    })
+
     save_tasks(tasks)
     print("Task added successfully!")
 
@@ -34,7 +57,12 @@ def view_tasks(tasks):
         return
 
     for index, task in enumerate(tasks, start=1):
-        print(f"{index}. {task['title']} [{task['status']}]")
+        print(
+            f"{index}. {task['title']} "
+            f"[{task['status']}] "
+            f"(Priority: {task['priority']})"
+        )
+
 
         
 def complete_task(tasks):
