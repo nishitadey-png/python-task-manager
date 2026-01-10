@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 
 FILE_NAME = "tasks.txt"
 
@@ -10,28 +11,30 @@ def load_tasks():
             for line in file:
                 parts = line.strip().split("|")
 
-                # Backward compatibility (old tasks without priority)
-                if len(parts) == 2:
-                    title, status = parts
-                    priority = "Medium"
-                else:
-                    title, status, priority = parts
+                title = parts[0]
+                status = parts[1]
+                priority = parts[2] if len(parts) > 2 else "Medium"
+                due_date = parts[3] if len(parts) > 3 else "N/A"
 
                 tasks.append({
                     "title": title,
                     "status": status,
-                    "priority": priority
+                    "priority": priority,
+                    "due_date": due_date
                 })
     return tasks
-
 
 
 def save_tasks(tasks):
     with open(FILE_NAME, "w") as file:
         for task in tasks:
             file.write(
-                f"{task['title']}|{task['status']}|{task['priority']}\n"
+                f"{task['title']}|"
+                f"{task['status']}|"
+                f"{task['priority']}|"
+                f"{task['due_date']}\n"
             )
+
 
 def add_task(tasks):
     title = input("Enter task title: ")
@@ -41,27 +44,51 @@ def add_task(tasks):
         print("Invalid priority. Setting to Medium.")
         priority = "Medium"
 
+    due_date_input = input("Enter due date (YYYY-MM-DD) or press Enter to skip: ")
+
+    if due_date_input:
+        try:
+            datetime.strptime(due_date_input, "%Y-%m-%d")
+            due_date = due_date_input
+        except ValueError:
+            print("Invalid date format. Setting due date as N/A.")
+            due_date = "N/A"
+    else:
+        due_date = "N/A"
+
     tasks.append({
         "title": title,
         "status": "Pending",
-        "priority": priority
+        "priority": priority,
+        "due_date": due_date
     })
 
     save_tasks(tasks)
     print("Task added successfully!")
-
 
 def view_tasks(tasks):
     if not tasks:
         print("No tasks found.")
         return
 
+    today = datetime.today().date()
+
     for index, task in enumerate(tasks, start=1):
+        due = task["due_date"]
+
+        overdue_marker = ""
+        if due != "N/A":
+            due_date_obj = datetime.strptime(due, "%Y-%m-%d").date()
+            if due_date_obj < today and task["status"] != "Completed":
+                overdue_marker = " ⚠️ Overdue"
+
         print(
             f"{index}. {task['title']} "
             f"[{task['status']}] "
-            f"(Priority: {task['priority']})"
+            f"(Priority: {task['priority']}, Due: {due})"
+            f"{overdue_marker}"
         )
+
 
 
         
