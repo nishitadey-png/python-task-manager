@@ -32,6 +32,13 @@ Each task contains:
 
 ---
 
+## Design Decisions
+1. Used file-based storage to keep the project lightweight while simulating database persistence
+2. Followed a modular function-based structure for maintainability
+3. Ensured backward compatibility when extending task attributes
+
+---
+
 ## How to Run
 1. Clone the repository
 2. Navigate to the project directory
@@ -39,8 +46,12 @@ Each task contains:
    ```bash
    python task_manager.py
 
+---
+
 ## Why This Project
 This project was built to demonstrate strong Python fundamentals, clean code structure, and real-world problem solving.
+
+---
 
 ## Future Improvements
 - Convert to FastAPI web app
